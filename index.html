@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infinity Sports Center — Kitale, Trans-Nzoia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Caveat:wght@400;600;700&family=DM+Serif+Display:ital@0;1&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+/* ══════════════════════════════════════
+   DESIGN SYSTEM — Warm Editorial
+══════════════════════════════════════ */
+:root {
+  --cream:    #f5f0e8;
+  --cream2:   #ede6d4;
+  --ivory:    #faf7f2;
+  --parchment:#e8dfcc;
+  --forest:   #1a3a2a;
+  --forest2:  #234d38;
+  --forest3:  #2f6347;
+  --gold:     #c8922a;
+  --gold2:    #e0a830;
+  --rust:     #b84a2c;
+  --charcoal: #2c2c2c;
+  --ink:      #1c1c1c;
+  --muted:    #6b6457;
+  --muted2:   #8a7d6e;
+  --border:   rgba(28,28,28,.1);
+  --border2:  rgba(28,28,28,.18);
+
+  --ff-serif:   'Playfair Display', Georgia, serif;
+  --ff-hand:    'Caveat', cursive;
+  --ff-display: 'DM Serif Display', Georgia, serif;
+  --ff-body:    'Nunito Sans', sans-serif;
+  --ease:       cubic-bezier(.22,1,.36,1);
+  --ease2:      cubic-bezier(.34,1.56,.64,1);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box }
+html { scroll-behavior:smooth; font-size:16px }
+body {
+  font-family: var(--ff-body);
+  background: var(--ivory);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
+img { display:block; max-width:100% }
+a { text-decoration:none; color:inherit }
+ul { list-style:none }
+button { font-family:var(--ff-body); cursor:none; border:none; outline:none; background:none }
+
+/* Custom Cursor */
+.cursor {
+  position:fixed; width:10px; height:10px;
+  background:var(--forest);
+  border-radius:50%;
+  pointer-events:none; z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width .2s,height .2s,background .2s;
+  mix-blend-mode:multiply;
+}
+.cursor-ring {
+  position:fixed; width:36px; height:36px;
+  border:1.5px solid rgba(26,58,42,.35);
+  border-radius:50%;
+  pointer-events:none; z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:all .1s ease;
+}
+::-webkit-scrollbar { width:3px }
+::-webkit-scrollbar-track { background:var(--cream) }
+::-webkit-scrollbar-thumb { background:var(--forest3); border-radius:10px }
+
+/* ── Utils ── */
+.wrap { max-width:1220px; margin:0 auto; padding:0 48px }
+.sec  { padding:120px 0 }
+.sec-sm { padding:72px 0 }
+
+.eyebrow {
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:var(--ff-hand);
+  font-size:1.3rem; font-weight:600;
+  color:var(--gold);
+  letter-spacing:.5px;
+}
+.eyebrow::before {
+  content:''; display:block;
+  width:32px; height:1px;
+  background:var(--gold);
+}
+
+.tag {
+  display:inline-block;
+  padding:4px 14px;
+  border:1px solid var(--border2);
+  border-radius:100px;
+  font-size:10px; font-weight:600;
+  letter-spacing:3px; text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* Buttons */
+.btn {
+  display:inline-flex; align-items:center; gap:10px;
+  padding:15px 36px; border-radius:3px;
+  font-family:var(--ff-body);
+  font-size:11px; font-weight:600;
+  letter-spacing:2.5px; text-transform:uppercase;
+  transition:.35s var(--ease);
+  position:relative; overflow:hidden; cursor:none;
+}
+.btn-forest {
+  background:var(--forest); color:var(--cream);
+  border:2px solid var(--forest);
+}
+.btn-forest:hover { background:var(--forest2); transform:translateY(-2px) }
+.btn-outline {
+  background:transparent; color:var(--forest);
+  border:2px solid var(--forest);
+}
+.btn-outline:hover { background:var(--forest); color:var(--cream); transform:translateY(-2px) }
+.btn-gold { background:var(--gold); color:#fff; border:2px solid var(--gold) }
+.btn-gold:hover { background:var(--gold2); transform:translateY(-2px) }
+.btn-cream { background:var(--cream); color:var(--forest); border:2px solid var(--cream) }
+.btn-cream:hover { background:var(--ivory); transform:translateY(-2px) }
+
+/* Reveals */
+.rv { opacity:0; transform:translateY(44px); transition:opacity .85s var(--ease), transform .85s var(--ease) }
+.rv.on { opacity:1; transform:none }
+.rl { opacity:0; transform:translateX(-44px); transition:opacity .85s var(--ease), transform .85s var(--ease) }
+.rl.on { opacity:1; transform:none }
+.rr { opacity:0; transform:translateX(44px); transition:opacity .85s var(--ease), transform .85s var(--ease) }
+.rr.on { opacity:1; transform:none }
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+.d4{transition-delay:.4s}.d5{transition-delay:.5s}.d6{transition-delay:.6s}
+
+/* ══════════════════════════════════════
+   NAV
+══════════════════════════════════════ */
+.nav {
+  position:fixed; top:0; left:0; right:0; z-index:500;
+  transition:.5s var(--ease);
+  padding:0;
+}
+.nav.scrolled {
+  background:rgba(245,240,232,.95);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 2px 24px rgba(0,0,0,.06);
+}
+.nav__inner {
+  display:flex; align-items:center; justify-content:space-between;
+  height:76px;
+}
+.nav__logo {
+  display:flex; align-items:center; gap:10px;
+}
+.nav__logo-icon {
+  width:40px; height:40px;
+  background:var(--forest);
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:18px;
+}
+.nav__logo-text {
+  display:flex; flex-direction:column; line-height:1;
+}
+.nav__logo-name {
+  font-family:var(--ff-serif);
+  font-size:18px; font-weight:700;
+  color:var(--forest);
+  letter-spacing:.5px;
+}
+.nav__logo-sub {
+  font-family:var(--ff-hand);
+  font-size:12px; color:var(--gold);
+  letter-spacing:.5px;
+}
+.nav__links {
+  display:flex; align-items:center; gap:6px;
+}
+.nav__links a {
+  padding:8px 16px; border-radius:3px;
+  font-size:13px; font-weight:600;
+  color:var(--muted); transition:.2s;
+  letter-spacing:.3px;
+}
+.nav__links a:hover { color:var(--forest) }
+.nav__right { display:flex; align-items:center; gap:10px }
+.hamburger { display:none; flex-direction:column; gap:5px; padding:8px; cursor:none }
+.hamburger span { display:block; width:22px; height:1.5px; background:var(--forest); border-radius:2px; transition:.3s }
+.hamburger.open span:nth-child(1){ transform:translateY(6.5px) rotate(45deg) }
+.hamburger.open span:nth-child(2){ opacity:0 }
+.hamburger.open span:nth-child(3){ transform:translateY(-6.5px) rotate(-45deg) }
+
+.mobile-nav {
+  position:fixed; inset:0; z-index:490;
+  background:var(--forest);
+  transform:translateX(-100%); transition:.5s var(--ease);
+  display:flex; flex-direction:column; justify-content:center;
+  padding:100px 48px 48px; gap:6px;
+}
+.mobile-nav.open { transform:none }
+.mobile-nav a {
+  font-family:var(--ff-serif);
+  font-size:2.8rem; color:rgba(245,240,232,.45);
+  padding:8px 0; transition:.2s;
+}
+.mobile-nav a:hover { color:var(--cream); padding-left:10px }
+.mobile-nav .m-btns { display:flex; flex-direction:column; gap:12px; margin-top:36px }
+
+@media(max-width:900px){
+  .nav__links,.nav__right { display:none }
+  .hamburger { display:flex }
+}
+
+/* ══════════════════════════════════════
+   HERO — Editorial Split
+══════════════════════════════════════ */
+.hero {
+  min-height:100vh;
+  background:var(--forest);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  position:relative;
+  overflow:hidden;
+}
+
+/* Left — typography panel */
+.hero__left {
+  position:relative; z-index:2;
+  display:flex; flex-direction:column; justify-content:flex-end;
+  padding:160px 60px 0 80px;
+  background:var(--forest);
+}
+.hero__location {
+  display:flex; align-items:center; gap:10px;
+  font-family:var(--ff-hand);
+  font-size:1.2rem; font-weight:600;
+  color:rgba(245,240,232,.45);
+  margin-bottom:28px;
+  animation:fadeUp .8s var(--ease) .1s both;
+}
+.hero__location::before {
+  content:'📍';
+  font-size:14px;
+}
+.hero__title {
+  color:var(--cream);
+  margin-bottom:0;
+  animation:fadeUp .8s var(--ease) .25s both;
+}
+.hero__title .serif-line {
+  font-family:var(--ff-serif);
+  font-size:clamp(4rem,7vw,8rem);
+  font-weight:900;
+  line-height:.88;
+  display:block;
+}
+.hero__title .hand-line {
+  font-family:var(--ff-hand);
+  font-size:clamp(3rem,5.5vw,6.5rem);
+  font-weight:700;
+  color:var(--gold);
+  display:block;
+  margin-left:8px;
+  line-height:1.1;
+}
+.hero__title .italic-line {
+  font-family:var(--ff-display);
+  font-style:italic;
+  font-size:clamp(3.5rem,6.5vw,7.5rem);
+  color:rgba(245,240,232,.2);
+  display:block;
+  line-height:.9;
+}
+.hero__desc {
+  max-width:400px;
+  color:rgba(245,240,232,.55);
+  font-size:.97rem; line-height:1.9; font-weight:300;
+  margin-top:32px;
+  animation:fadeUp .8s var(--ease) .4s both;
+}
+.hero__desc strong { color:rgba(245,240,232,.9); font-weight:600 }
+.hero__btns {
+  display:flex; gap:12px; flex-wrap:wrap;
+  margin-top:36px;
+  animation:fadeUp .8s var(--ease) .55s both;
+}
+
+/* Ticker strip at bottom of left */
+.hero__strip {
+  display:flex; margin-top:56px;
+  border-top:1px solid rgba(245,240,232,.08);
+  animation:fadeUp .8s var(--ease) .7s both;
+}
+.hero__stat {
+  padding:24px 32px 28px 0;
+  margin-right:32px;
+  border-right:1px solid rgba(245,240,232,.08);
+}
+.hero__stat:last-child { border-right:none }
+.hero__stat-num {
+  font-family:var(--ff-serif);
+  font-size:2.4rem; font-weight:700;
+  color:var(--gold); line-height:1;
+}
+.hero__stat-label {
+  font-size:10px; font-weight:600;
+  letter-spacing:2px; text-transform:uppercase;
+  color:rgba(245,240,232,.3);
+  margin-top:6px;
+}
+
+/* Right — image collage */
+.hero__right {
+  position:relative; overflow:hidden;
+}
+.hero__img-main {
+  width:100%; height:100%;
+  object-fit:cover;
+  animation:imgReveal 1.2s var(--ease) .2s both;
+}
+.hero__img-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(105deg, var(--forest) 0%, rgba(26,58,42,.2) 40%, transparent 70%);
+}
+
+/* Floating card on hero right */
+.hero__float-card {
+  position:absolute;
+  bottom:60px; left:-40px;
+  background:var(--cream);
+  border-radius:4px;
+  padding:24px 28px;
+  width:220px;
+  box-shadow:0 20px 60px rgba(0,0,0,.25);
+  animation:floatCard 6s ease-in-out infinite, fadeUp .8s var(--ease) .9s both;
+}
+.hero__float-card-hand {
+  font-family:var(--ff-hand);
+  font-size:1.1rem; color:var(--gold);
+  margin-bottom:6px;
+}
+.hero__float-card-title {
+  font-family:var(--ff-serif);
+  font-size:.95rem; font-weight:700;
+  color:var(--forest); line-height:1.2;
+}
+.hero__float-card-sub {
+  font-size:11px; color:var(--muted);
+  margin-top:4px; font-weight:300;
+}
+.hero__float-card-bar {
+  margin-top:14px; height:3px;
+  background:var(--border); border-radius:2px; overflow:hidden;
+}
+.hero__float-card-fill {
+  height:100%; width:78%;
+  background:var(--gold); border-radius:2px;
+}
+
+@keyframes fadeUp {
+  from{opacity:0;transform:translateY(36px)} to{opacity:1;transform:none}
+}
+@keyframes imgReveal {
+  from{clip-path:inset(0 100% 0 0)} to{clip-path:inset(0 0% 0 0)}
+}
+@keyframes floatCard {
+  0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)}
+}
+
+.hero__scroll-hint {
+  position:absolute; bottom:32px; left:50%;
+  transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  z-index:3;
+  font-family:var(--ff-hand);
+  font-size:1rem; color:rgba(245,240,232,.3);
+  animation:fadeUp 1s var(--ease) 1.2s both;
+}
+.hero__scroll-line {
+  width:1px; height:48px;
+  background:linear-gradient(to bottom, transparent, rgba(245,240,232,.3));
+}
+
+@media(max-width:960px){
+  .hero { grid-template-columns:1fr; min-height:auto }
+  .hero__left { padding:140px 32px 0; }
+  .hero__right { height:360px }
+  .hero__float-card { left:20px; bottom:20px; width:180px }
+  .hero__scroll-hint { display:none }
+  .hero__strip { flex-wrap:wrap }
+  .hero__stat { padding:16px 24px 20px 0; margin-right:24px }
+}
+
+/* ══════════════════════════════════════
+   MARQUEE — Parchment Strip
+══════════════════════════════════════ */
+.marquee {
+  background:var(--parchment);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  overflow:hidden; padding:0;
+}
+.marquee__track {
+  display:flex;
+  animation:marquee 28s linear infinite;
+  white-space:nowrap;
+}
+.marquee__item {
+  display:inline-flex; align-items:center; gap:20px;
+  padding:12px 28px;
+  font-family:var(--ff-hand);
+  font-size:1.2rem; font-weight:600;
+  color:var(--forest); flex-shrink:0;
+}
+.marquee__dot { width:5px; height:5px; border-radius:50%; background:var(--gold); flex-shrink:0 }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ══════════════════════════════════════
+   ABOUT — Magazine Layout
+══════════════════════════════════════ */
+.about { background:var(--ivory) }
+.about__grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:100px; align-items:center;
+}
+.about__left .eyebrow { margin-bottom:20px }
+.about__headline {
+  font-family:var(--ff-serif);
+  font-size:clamp(2.8rem,5vw,5.5rem);
+  font-weight:700; line-height:.9;
+  color:var(--forest);
+  margin-bottom:8px;
+}
+.about__headline em {
+  font-style:italic;
+  color:var(--gold);
+}
+.about__hand-note {
+  font-family:var(--ff-hand);
+  font-size:1.6rem; color:var(--muted2);
+  margin-bottom:28px;
+  display:block;
+}
+.about__body {
+  font-size:.97rem; color:var(--muted);
+  line-height:1.95; font-weight:300;
+  margin-bottom:20px;
+}
+.about__body strong { color:var(--charcoal); font-weight:600 }
+.about__pillars {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:10px; margin:28px 0 36px;
+}
+.about__pillar {
+  display:flex; align-items:center; gap:10px;
+  padding:12px 16px;
+  background:var(--cream);
+  border-radius:3px;
+  border-left:3px solid var(--forest3);
+  transition:.25s;
+}
+.about__pillar:hover { border-left-color:var(--gold); transform:translateX(4px) }
+.about__pillar-emoji { font-size:18px }
+.about__pillar-text { font-size:12px; font-weight:600; color:var(--charcoal) }
+
+/* Right visual */
+.about__visual { position:relative }
+.about__img-wrap {
+  position:relative; overflow:hidden;
+  border-radius:4px;
+}
+.about__img-main {
+  width:100%; height:580px;
+  object-fit:cover; display:block;
+  transition:transform .6s var(--ease);
+}
+.about__img-wrap:hover .about__img-main { transform:scale(1.03) }
+.about__img-shade {
+  position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(26,58,42,.5) 0%, transparent 55%);
+}
+.about__img-caption {
+  position:absolute; bottom:24px; left:24px; right:24px;
+  font-family:var(--ff-hand);
+  font-size:1.3rem; color:var(--cream);
+}
+
+/* Metric badge */
+.about__metric-badge {
+  position:absolute;
+  top:-24px; right:-24px;
+  width:120px; height:120px;
+  background:var(--gold);
+  border-radius:50%;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  text-align:center;
+  box-shadow:0 8px 32px rgba(200,146,42,.35);
+}
+.about__metric-num {
+  font-family:var(--ff-serif);
+  font-size:2.2rem; font-weight:900;
+  color:#fff; line-height:1;
+}
+.about__metric-sub {
+  font-size:9px; font-weight:600;
+  letter-spacing:1.5px; text-transform:uppercase;
+  color:rgba(255,255,255,.75);
+  margin-top:4px; max-width:80px; line-height:1.2;
+}
+
+/* Pull quote */
+.about__quote {
+  position:absolute;
+  bottom:-40px; left:-32px;
+  background:var(--forest);
+  color:var(--cream);
+  padding:24px 28px;
+  border-radius:4px;
+  max-width:240px;
+  box-shadow:0 16px 40px rgba(0,0,0,.15);
+}
+.about__quote-text {
+  font-family:var(--ff-hand);
+  font-size:1.4rem; line-height:1.3;
+}
+.about__quote-mark {
+  font-family:var(--ff-serif);
+  font-size:3rem; color:var(--gold);
+  line-height:.6; display:block; margin-bottom:8px;
+}
+
+@media(max-width:960px){
+  .about__grid { grid-template-columns:1fr; gap:48px }
+  .about__metric-badge { top:16px; right:16px }
+  .about__quote { bottom:auto; top:32px; left:auto; right:16px }
+  .about__img-main { height:420px }
+}
+@media(max-width:560px){
+  .about__pillars { grid-template-columns:1fr }
+  .about__quote { display:none }
+}
+
+/* ══════════════════════════════════════
+   PROGRAMS — Cards
+══════════════════════════════════════ */
+.programs {
+  background:var(--cream);
+  border-top:1px solid var(--border);
+}
+.programs__head {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:60px; align-items:end;
+  margin-bottom:72px;
+}
+.programs__title {
+  font-family:var(--ff-serif);
+  font-size:clamp(2.8rem,5.5vw,6rem);
+  font-weight:700; line-height:.88;
+  color:var(--forest);
+}
+.programs__title span {
+  font-family:var(--ff-hand);
+  font-style:italic;
+  color:var(--gold);
+}
+
+.programs__grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.pcard {
+  background:var(--ivory);
+  border:1px solid var(--border);
+  border-radius:4px;
+  padding:36px 30px 30px;
+  position:relative; overflow:hidden;
+  display:flex; flex-direction:column;
+  transition:.4s var(--ease);
+}
+.pcard:hover { transform:translateY(-5px); box-shadow:0 16px 48px rgba(0,0,0,.08); border-color:var(--forest3) }
+.pcard--accent {
+  background:var(--forest);
+  border-color:var(--forest);
+}
+.pcard--gold {
+  background:var(--gold);
+  border-color:var(--gold);
+}
+.pcard__num {
+  position:absolute; top:20px; right:20px;
+  font-family:var(--ff-serif);
+  font-size:4rem; font-weight:900;
+  color:rgba(28,28,28,.05); line-height:1;
+  user-select:none;
+}
+.pcard--accent .pcard__num { color:rgba(245,240,232,.06) }
+.pcard--gold .pcard__num { color:rgba(255,255,255,.15) }
+.pcard__icon { font-size:32px; margin-bottom:20px }
+.pcard__name {
+  font-family:var(--ff-serif);
+  font-size:1.2rem; font-weight:700;
+  color:var(--forest); margin-bottom:12px;
+}
+.pcard--accent .pcard__name { color:var(--cream) }
+.pcard--gold .pcard__name { color:#fff }
+.pcard__body {
+  font-size:.875rem; color:var(--muted);
+  line-height:1.85; font-weight:300; flex:1;
+}
+.pcard--accent .pcard__body { color:rgba(245,240,232,.6) }
+.pcard--gold .pcard__body { color:rgba(255,255,255,.75) }
+.pcard__link {
+  display:inline-flex; align-items:center; gap:7px;
+  margin-top:22px;
+  font-family:var(--ff-hand);
+  font-size:1.05rem; font-weight:600;
+  color:var(--forest3); transition:gap .2s;
+}
+.pcard--accent .pcard__link { color:var(--gold) }
+.pcard--gold .pcard__link { color:#fff }
+.pcard__link:hover { gap:12px }
+
+.pcard--wide { grid-column:span 2 }
+.pcard--wide .pcard__name {
+  font-size:1.5rem;
+}
+
+@media(max-width:960px){
+  .programs__head { grid-template-columns:1fr }
+  .programs__grid { grid-template-columns:1fr 1fr }
+  .pcard--wide { grid-column:span 2 }
+}
+@media(max-width:560px){
+  .programs__grid { grid-template-columns:1fr }
+  .pcard--wide { grid-column:span 1 }
+}
+
+/* ══════════════════════════════════════
+   IMPACT NUMBERS
+══════════════════════════════════════ */
+.impact {
+  background:var(--forest);
+  padding:100px 0;
+  position:relative; overflow:hidden;
+}
+.impact::before {
+  content:'8';
+  position:absolute; right:-3%; top:50%;
+  transform:translateY(-50%);
+  font-family:var(--ff-serif);
+  font-size:clamp(20rem,40vw,50rem);
+  color:rgba(245,240,232,.02);
+  line-height:1; pointer-events:none; user-select:none;
+}
+.impact__grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0; position:relative;
+}
+.impact__stat {
+  padding:0 40px;
+  border-right:1px solid rgba(245,240,232,.07);
+  text-align:center;
+}
+.impact__stat:last-child { border-right:none }
+.impact__hand {
+  font-family:var(--ff-hand);
+  font-size:1.1rem; color:var(--gold);
+  margin-bottom:4px; display:block;
+}
+.impact__num {
+  font-family:var(--ff-serif);
+  font-size:clamp(3.5rem,7vw,6.5rem);
+  font-weight:900; color:var(--cream);
+  line-height:1;
+}
+.impact__label {
+  font-size:11px; font-weight:600;
+  letter-spacing:2.5px; text-transform:uppercase;
+  color:rgba(245,240,232,.35);
+  margin-top:10px;
+}
+@media(max-width:768px){
+  .impact__grid { grid-template-columns:1fr 1fr; gap:40px }
+  .impact__stat { border:none; text-align:left }
+}
+@media(max-width:480px){ .impact__grid { grid-template-columns:1fr } }
+
+/* ══════════════════════════════════════
+   OUTREACH — Editorial Rows
+══════════════════════════════════════ */
+.outreach {
+  background:var(--ivory);
+  border-top:1px solid var(--border);
+}
+.outreach__head {
+  display:flex; justify-content:space-between; align-items:flex-end;
+  margin-bottom:80px; flex-wrap:wrap; gap:24px;
+}
+.outreach__title {
+  font-family:var(--ff-serif);
+  font-size:clamp(2.5rem,5vw,5.5rem);
+  font-weight:700; line-height:.88;
+  color:var(--forest);
+}
+.outreach__title .hand {
+  font-family:var(--ff-hand);
+  font-size:clamp(2rem,4vw,4rem);
+  color:var(--gold); display:block;
+}
+
+.orow {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:480px;
+  border-top:1px solid var(--border);
+  transition:.3s;
+}
+.orow:last-child { border-bottom:1px solid var(--border) }
+
+.orow__img {
+  position:relative; overflow:hidden;
+}
+.orow__img img {
+  width:100%; height:100%;
+  object-fit:cover;
+  transition:transform .6s var(--ease);
+  display:block;
+}
+.orow:hover .orow__img img { transform:scale(1.04) }
+.orow__cat {
+  position:absolute; top:24px; left:24px;
+  padding:6px 18px; border-radius:100px;
+  background:var(--cream);
+  font-size:10px; font-weight:600;
+  letter-spacing:2px; text-transform:uppercase;
+  color:var(--forest);
+}
+
+.orow__content {
+  padding:60px 64px;
+  display:flex; flex-direction:column; justify-content:center;
+  background:var(--cream);
+}
+.orow__num {
+  font-family:var(--ff-hand);
+  font-size:1rem; color:var(--gold);
+  margin-bottom:16px;
+}
+.orow__title {
+  font-family:var(--ff-serif);
+  font-size:clamp(2rem,3.5vw,3.5rem);
+  font-weight:700; line-height:.9;
+  color:var(--forest); margin-bottom:20px;
+}
+.orow__body {
+  font-size:.93rem; color:var(--muted);
+  line-height:1.9; font-weight:300;
+  margin-bottom:32px;
+}
+.orow.flip .orow__img { order:2 }
+.orow.flip .orow__content { order:1 }
+.orow.flip .orow__content { background:var(--ivory) }
+
+@media(max-width:860px){
+  .orow,.orow.flip .orow__img,.orow.flip .orow__content {
+    grid-template-columns:1fr; order:0;
+  }
+  .orow { grid-template-columns:1fr; min-height:auto }
+  .orow__img { min-height:280px }
+  .orow__content { padding:40px 32px }
+}
+
+/* ══════════════════════════════════════
+   NEWS
+══════════════════════════════════════ */
+.news { background:var(--cream); border-top:1px solid var(--border) }
+.news__head {
+  display:flex; justify-content:space-between; align-items:flex-end;
+  margin-bottom:60px; flex-wrap:wrap; gap:20px;
+}
+.news__title {
+  font-family:var(--ff-serif);
+  font-size:clamp(2.5rem,5vw,5rem);
+  font-weight:700; line-height:.9;
+  color:var(--forest);
+}
+.news__grid {
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr;
+  grid-template-rows:auto auto;
+  gap:16px;
+}
+
+.ncard {
+  background:var(--ivory);
+  border:1px solid var(--border);
+  border-radius:4px; overflow:hidden;
+  transition:.4s var(--ease);
+}
+.ncard:hover { transform:translateY(-5px); box-shadow:0 12px 40px rgba(0,0,0,.07); border-color:var(--forest3) }
+.ncard--big { grid-row:span 2 }
+
+.ncard__thumb { position:relative; overflow:hidden }
+.ncard__thumb img { width:100%; object-fit:cover; transition:transform .6s var(--ease); display:block }
+.ncard--big .ncard__thumb img { height:300px }
+.ncard:not(.ncard--big) .ncard__thumb img { height:165px }
+.ncard:hover .ncard__thumb img { transform:scale(1.05) }
+
+.ncard__badge {
+  position:absolute; top:14px; left:14px;
+  padding:4px 14px; border-radius:100px;
+  font-size:9px; font-weight:600;
+  letter-spacing:2px; text-transform:uppercase;
+}
+.badge-win { background:var(--forest); color:var(--cream) }
+.badge-story { background:var(--gold); color:#fff }
+.badge-draw { background:var(--rust); color:#fff }
+
+.ncard__body { padding:22px 26px }
+.ncard__date { font-size:11px; color:var(--muted2); font-weight:300; margin-bottom:10px }
+.ncard__title {
+  font-family:var(--ff-serif);
+  font-size:1.05rem; font-weight:700;
+  color:var(--forest); line-height:1.25; margin-bottom:10px;
+}
+.ncard--big .ncard__title { font-size:1.35rem }
+.ncard__excerpt { font-size:.85rem; color:var(--muted); line-height:1.8; font-weight:300 }
+.ncard__score {
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  background:var(--cream); border-radius:3px;
+  padding:12px 16px; margin:12px 0;
+}
+.ncard__score-team { font-size:11px; font-weight:600; color:var(--muted2) }
+.ncard__score-num {
+  font-family:var(--ff-serif);
+  font-size:2.2rem; font-weight:900; color:var(--forest);
+  background:var(--cream2); padding:4px 16px; border-radius:3px;
+}
+.ncard__score-dash { color:var(--muted2) }
+.ncard__link {
+  display:inline-flex; align-items:center; gap:6px;
+  margin-top:14px;
+  font-family:var(--ff-hand);
+  font-size:1.05rem; font-weight:600;
+  color:var(--forest3); transition:gap .2s;
+}
+.ncard__link:hover { gap:10px }
+
+@media(max-width:960px){ .news__grid { grid-template-columns:1fr 1fr } .ncard--big { grid-row:auto } }
+@media(max-width:560px){ .news__grid { grid-template-columns:1fr } }
+
+/* ══════════════════════════════════════
+   GALLERY
+══════════════════════════════════════ */
+.gallery { background:var(--ivory); border-top:1px solid var(--border); padding:80px 0 }
+.gallery__head {
+  display:flex; justify-content:space-between; align-items:flex-end;
+  margin-bottom:48px; flex-wrap:wrap; gap:20px;
+}
+.gallery__title {
+  font-family:var(--ff-serif);
+  font-size:clamp(2.2rem,4vw,4.5rem);
+  font-weight:700; line-height:.9; color:var(--forest);
+}
+.gallery__title .hand { font-family:var(--ff-hand); color:var(--gold); font-size:clamp(1.8rem,3.5vw,3.5rem) }
+
+.gallery__mosaic {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:260px 200px;
+  gap:10px;
+}
+.gitem { position:relative; overflow:hidden; border-radius:4px; cursor:none }
+.gitem:nth-child(1){ grid-column:span 2; grid-row:span 2 }
+.gitem:nth-child(5){ grid-column:span 2 }
+.gitem img { width:100%; height:100%; object-fit:cover; transition:transform .6s var(--ease) }
+.gitem:hover img { transform:scale(1.06) }
+.gitem__overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(26,58,42,.7) 0%, transparent 50%);
+  opacity:0; transition:.35s;
+  display:flex; align-items:flex-end; padding:18px;
+}
+.gitem:hover .gitem__overlay { opacity:1 }
+.gitem__label {
+  font-family:var(--ff-hand);
+  font-size:1.2rem; font-weight:600; color:var(--cream);
+}
+@media(max-width:768px){
+  .gallery__mosaic { grid-template-columns:1fr 1fr; grid-template-rows:auto }
+  .gitem:nth-child(1),.gitem:nth-child(5){ grid-column:span 1 }
+  .gitem { height:200px }
+}
+
+/* ══════════════════════════════════════
+   DONATE
+══════════════════════════════════════ */
+.donate {
+  background:var(--forest);
+  position:relative; overflow:hidden;
+}
+.donate::before {
+  content:'';
+  position:absolute; inset:0;
+  background:url('https://images.unsplash.com/photo-1529516548873-9ce57c8f155e?w=1400&auto=format&fit=crop&q=50') center/cover;
+  mix-blend-mode:multiply; opacity:.08;
+}
+.donate__header {
+  text-align:center; max-width:580px;
+  margin:0 auto 72px; position:relative;
+}
+.donate__eyebrow {
+  font-family:var(--ff-hand);
+  font-size:1.3rem; color:var(--gold);
+  margin-bottom:16px; display:block;
+}
+.donate__title {
+  font-family:var(--ff-serif);
+  font-size:clamp(3rem,6.5vw,7rem);
+  font-weight:700; line-height:.88;
+  color:var(--cream);
+}
+.donate__sub {
+  font-size:.95rem; color:rgba(245,240,232,.5);
+  line-height:1.9; margin-top:20px; font-weight:300;
+}
+.donate__grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px; position:relative;
+}
+.fcard {
+  background:rgba(245,240,232,.06);
+  border:1px solid rgba(245,240,232,.1);
+  border-radius:4px; padding:36px 30px;
+  position:relative; display:flex; flex-direction:column;
+  transition:.4s var(--ease);
+}
+.fcard:hover { background:rgba(245,240,232,.1); transform:translateY(-5px) }
+.fcard__icon { font-size:36px; margin-bottom:18px }
+.fcard__title {
+  font-family:var(--ff-serif);
+  font-size:1.2rem; font-weight:700;
+  color:var(--cream); margin-bottom:12px;
+}
+.fcard__body {
+  font-size:.875rem; color:rgba(245,240,232,.5);
+  line-height:1.85; font-weight:300; flex:1; margin-bottom:24px;
+}
+.fcard__track { height:3px; background:rgba(245,240,232,.1); border-radius:10px; overflow:hidden; margin-bottom:8px }
+.fcard__fill {
+  height:100%;
+  background:linear-gradient(to right, var(--gold), var(--gold2));
+  border-radius:10px; transition:width 1.4s var(--ease);
+}
+.fcard__meta {
+  display:flex; justify-content:space-between;
+  font-size:11px; font-weight:600;
+  color:rgba(245,240,232,.3); margin-bottom:22px;
+}
+.fcard__meta strong { color:var(--gold) }
+@media(max-width:860px){ .donate__grid { grid-template-columns:1fr 1fr } }
+@media(max-width:540px){ .donate__grid { grid-template-columns:1fr } }
+
+/* ══════════════════════════════════════
+   CTA
+══════════════════════════════════════ */
+.cta {
+  background:var(--parchment);
+  border-top:1px solid var(--border);
+  padding:120px 0;
+}
+.cta__inner {
+  display:grid; grid-template-columns:1fr auto;
+  gap:60px; align-items:center;
+}
+.cta__hand {
+  font-family:var(--ff-hand);
+  font-size:1.3rem; color:var(--gold); display:block; margin-bottom:12px;
+}
+.cta__title {
+  font-family:var(--ff-serif);
+  font-size:clamp(3rem,7vw,8rem);
+  font-weight:700; line-height:.88;
+  color:var(--forest);
+}
+.cta__right {
+  display:flex; flex-direction:column; gap:14px; align-items:flex-start;
+}
+.cta__sub { font-size:.95rem; color:var(--muted); line-height:1.75; max-width:300px; font-weight:300 }
+@media(max-width:860px){ .cta__inner { grid-template-columns:1fr } }
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+.footer {
+  background:var(--charcoal);
+  border-top:1px solid rgba(255,255,255,.06);
+  padding:80px 0 0;
+}
+.footer__grid {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:56px; padding-bottom:56px;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.footer__logo-wrap { display:flex; align-items:center; gap:12px; margin-bottom:16px }
+.footer__logo-icon {
+  width:44px; height:44px;
+  background:var(--forest3); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; font-size:20px;
+}
+.footer__logo-text {
+  font-family:var(--ff-serif);
+  font-size:18px; font-weight:700; color:var(--cream); letter-spacing:.5px;
+}
+.footer__tagline {
+  font-size:.875rem; color:rgba(245,240,232,.35);
+  line-height:1.85; max-width:260px; font-weight:300; margin-bottom:24px;
+}
+.footer__location {
+  font-family:var(--ff-hand);
+  font-size:1.1rem; color:var(--gold);
+}
+.footer__socials { display:flex; gap:8px; margin-top:16px }
+.footer__soc {
+  width:36px; height:36px;
+  border:1px solid rgba(255,255,255,.1); border-radius:3px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:700;
+  color:rgba(245,240,232,.35); cursor:none; transition:.2s;
+}
+.footer__soc:hover { border-color:var(--gold); color:var(--gold) }
+.footer__col h4 {
+  font-family:var(--ff-hand); font-size:1.1rem; color:var(--gold);
+  margin-bottom:20px;
+}
+.footer__col ul { display:flex; flex-direction:column; gap:10px }
+.footer__col ul a {
+  font-size:.875rem; color:rgba(245,240,232,.35);
+  font-weight:300; transition:.2s;
+}
+.footer__col ul a:hover { color:var(--cream); padding-left:4px }
+.footer__bottom {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:22px 0; flex-wrap:wrap; gap:8px;
+}
+.footer__bottom p { font-size:12px; color:rgba(245,240,232,.2) }
+.footer__bottom span { color:var(--gold) }
+@media(max-width:960px){ .footer__grid { grid-template-columns:1fr 1fr; gap:36px } }
+@media(max-width:560px){ .footer__grid { grid-template-columns:1fr } }
+
+/* ══════════════════════════════════════
+   MODALS
+══════════════════════════════════════ */
+.modal-bg {
+  position:fixed; inset:0; z-index:2000;
+  background:rgba(26,58,42,.88);
+  backdrop-filter:blur(16px);
+  display:none; justify-content:center; align-items:center; padding:20px;
+}
+.modal-bg.show { display:flex }
+.modal {
+  background:var(--ivory);
+  border:1px solid var(--border2);
+  border-radius:6px;
+  width:100%; max-width:520px;
+  max-height:92vh; overflow-y:auto;
+  position:relative;
+  animation:mIn .4s var(--ease);
+}
+@keyframes mIn { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:none} }
+.modal-close {
+  position:absolute; top:18px; right:18px;
+  width:36px; height:36px; border-radius:50%;
+  background:var(--cream); border:1px solid var(--border);
+  color:var(--muted); font-size:13px;
+  display:flex; align-items:center; justify-content:center;
+  cursor:none; transition:.2s;
+}
+.modal-close:hover { background:var(--charcoal); color:var(--cream) }
+.modal-head {
+  padding:36px 36px 24px;
+  border-bottom:1px solid var(--border);
+}
+.modal-head h3 {
+  font-family:var(--ff-serif);
+  font-size:2rem; font-weight:700; color:var(--forest); margin-bottom:6px;
+}
+.modal-head p { font-size:.88rem; color:var(--muted) }
+.modal-body { padding:28px 36px 36px }
+
+.m-steps { display:flex; gap:0; margin-bottom:28px }
+.m-step {
+  flex:1; padding:10px 0; text-align:center;
+  font-family:var(--ff-body);
+  font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+  color:rgba(28,28,28,.2);
+  border-bottom:2px solid var(--border); transition:.3s;
+}
+.m-step.act { color:var(--forest); border-color:var(--forest) }
+.m-step.done { color:var(--muted); border-color:var(--muted2) }
+
+.fg { margin-bottom:16px }
+.fg label {
+  display:block; font-size:10px; font-weight:600;
+  letter-spacing:2px; text-transform:uppercase;
+  color:var(--muted); margin-bottom:7px;
+}
+.fg input,.fg select,.fg textarea {
+  width:100%; padding:12px 14px;
+  background:var(--cream);
+  border:1px solid var(--border2);
+  border-radius:3px; color:var(--ink);
+  font-size:14px; font-weight:300; transition:.25s;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus {
+  outline:none; border-color:var(--forest); background:var(--ivory);
+}
+.fg select { cursor:none; color:var(--muted) }
+.fg textarea { resize:vertical; min-height:80px }
+.fg input::placeholder { color:rgba(28,28,28,.25) }
+.row2 { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+
+.presets { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px }
+.preset {
+  padding:8px 18px; border-radius:3px;
+  border:1px solid var(--border2);
+  font-family:var(--ff-body);
+  font-size:13px; font-weight:600;
+  color:var(--muted); background:transparent; cursor:none; transition:.2s;
+}
+.preset:hover,.preset.sel { border-color:var(--forest); color:var(--forest); background:var(--cream) }
+
+.ptabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px }
+.ptab {
+  flex:1; min-width:68px; padding:10px 8px; text-align:center;
+  border-radius:3px; border:1px solid var(--border2);
+  font-size:11px; font-weight:600; color:var(--muted);
+  background:transparent; cursor:none; transition:.2s;
+}
+.ptab:hover { border-color:var(--muted2); color:var(--charcoal) }
+.ptab.act { border-color:var(--forest); color:var(--forest); background:var(--cream) }
+.pform { display:none } .pform.show { display:block }
+
+.bank-box {
+  background:var(--cream); border:1px solid var(--border);
+  border-radius:4px; padding:18px 20px;
+  font-size:13.5px; color:var(--muted); line-height:2.1;
+}
+.bank-box strong { color:var(--forest); display:block; margin-bottom:4px }
+.secure {
+  display:flex; align-items:center; gap:8px;
+  font-size:11px; color:var(--muted2); margin-top:12px;
+}
+.secure::before { content:'🔒'; font-size:12px }
+
+.rtabs { display:flex; gap:0; border:1px solid var(--border); border-radius:3px; overflow:hidden; margin-bottom:24px }
+.rtab {
+  flex:1; padding:12px; text-align:center;
+  font-size:11px; font-weight:600; letter-spacing:1px; text-transform:uppercase;
+  color:var(--muted); background:transparent; cursor:none; transition:.2s;
+}
+.rtab:hover { color:var(--forest) }
+.rtab.act { background:var(--forest); color:var(--cream) }
+
+.success-state { display:none; text-align:center; padding:48px 20px }
+.success-state.show { display:block }
+.s-icon { font-size:56px; margin-bottom:18px; animation:popIn .5s var(--ease2) }
+@keyframes popIn { from{transform:scale(0)} to{transform:scale(1)} }
+.success-state h3 {
+  font-family:var(--ff-serif);
+  font-size:2.4rem; font-weight:700; color:var(--forest); margin-bottom:10px;
+}
+.success-state .s-hand {
+  font-family:var(--ff-hand);
+  font-size:1.2rem; color:var(--gold); display:block; margin-bottom:12px;
+}
+.success-state p { color:var(--muted); max-width:300px; margin:0 auto 24px }
+
+@media(max-width:540px){
+  .modal-head,.modal-body { padding-left:20px; padding-right:20px }
+  .row2 { grid-template-columns:1fr }
+}
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ════════ NAV ════════ -->
+<nav class="nav" id="mainNav">
+  <div class="wrap">
+    <div class="nav__inner">
+      <a href="#" class="nav__logo">
+        <div class="nav__logo-icon">⚽</div>
+        <div class="nav__logo-text">
+          <span class="nav__logo-name">INFINITY</span>
+          <span class="nav__logo-sub">Sports Center · Kitale</span>
+        </div>
+      </a>
+      <div class="nav__links">
+        <a href="#" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#outreach">Outreach</a>
+        <a href="#news">News</a>
+        <a href="#gallery">Gallery</a>
+      </div>
+      <div class="nav__right">
+        <button class="btn btn-outline" style="padding:10px 24px;font-size:10px" onclick="openReg()">Register</button>
+        <button class="btn btn-gold" style="padding:10px 24px;font-size:10px" onclick="openDonate('General Fund')">Donate ♥</button>
+      </div>
+      <button class="hamburger" id="hburger" onclick="toggleMob()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#" onclick="toggleMob()">Home</a>
+  <a href="#about" onclick="toggleMob()">About</a>
+  <a href="#programs" onclick="toggleMob()">Programs</a>
+  <a href="#outreach" onclick="toggleMob()">Outreach</a>
+  <a href="#news" onclick="toggleMob()">News</a>
+  <a href="#gallery" onclick="toggleMob()">Gallery</a>
+  <div class="m-btns">
+    <button class="btn btn-cream" onclick="openReg();toggleMob()">Register</button>
+    <button class="btn btn-gold" onclick="openDonate('General Fund');toggleMob()">Donate ♥</button>
+  </div>
+</div>
+
+<!-- ════════ HERO ════════ -->
+<section class="hero" id="home">
+  <div class="hero__left">
+    <div class="hero__location">Kitale, Trans-Nzoia County · Est. 2018</div>
+    <h1 class="hero__title">
+      <span class="serif-line">FORGING</span>
+      <span class="hand-line">Champions &</span>
+      <span class="serif-line">FUTURES</span>
+      <span class="italic-line">in Trans-Nzoia</span>
+    </h1>
+    <p class="hero__desc">
+      <strong>Infinity Sports Center</strong> transforms youth through elite football, education, and community — because every child in Kitale deserves a fighting chance.
+    </p>
+    <div class="hero__btns">
+      <button class="btn btn-gold" onclick="openDonate('General Fund')">♥ Fund a Youth</button>
+      <button class="btn btn-outline" style="border-color:rgba(245,240,232,.25);color:var(--cream);font-size:10px" onclick="openReg()">Join the Academy →</button>
+    </div>
+    <div class="hero__strip">
+      <div class="hero__stat">
+        <div class="hero__stat-num">300+</div>
+        <div class="hero__stat-label">Youth Empowered</div>
+      </div>
+      <div class="hero__stat">
+        <div class="hero__stat-num">50+</div>
+        <div class="hero__stat-label">Scholarships</div>
+      </div>
+      <div class="hero__stat">
+        <div class="hero__stat-num">8 Yrs</div>
+        <div class="hero__stat-label">of Impact</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero__right">
+    <img class="hero__img-main" src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1400&auto=format&fit=crop&q=85" alt="Football youth Kitale">
+    <div class="hero__img-overlay"></div>
+    <div class="hero__float-card">
+      <div class="hero__float-card-hand">✦ Latest Win</div>
+      <div class="hero__float-card-title">Infinity 2 — 1 Tigers FC</div>
+      <div class="hero__float-card-sub">12 March 2026 · City Stadium</div>
+      <div class="hero__float-card-bar"><div class="hero__float-card-fill"></div></div>
+    </div>
+  </div>
+  <div class="hero__scroll-hint">
+    <div class="hero__scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- ════════ MARQUEE ════════ -->
+<div class="marquee">
+  <div class="marquee__track" id="mtrack"></div>
+</div>
+
+<!-- ════════ ABOUT ════════ -->
+<section class="sec about" id="about">
+  <div class="wrap">
+    <div class="about__grid">
+      <div class="rl">
+        <div class="eyebrow">Who We Are</div>
+        <h2 class="about__headline" style="margin-top:16px">
+          More Than<br>
+          <em>a Sports</em><br>
+          Academy
+        </h2>
+        <span class="about__hand-note">— rooted in Kitale, growing Kenya</span>
+        <p class="about__body">
+          Founded in 2018, Infinity Sports Center uses <strong>football as a vehicle for lasting social change</strong> across Trans-Nzoia County. We coach technique — but we also pay school fees, run mentorship circles, and show up in communities the system has forgotten.
+        </p>
+        <p class="about__body">
+          Our model is simple: invest completely in young people — mind, body, and future — and they will transform their families, schools, and communities in return.
+        </p>
+        <div class="about__pillars">
+          <div class="about__pillar"><span class="about__pillar-emoji">⚽</span><span class="about__pillar-text">Elite Training</span></div>
+          <div class="about__pillar"><span class="about__pillar-emoji">🎓</span><span class="about__pillar-text">Education Access</span></div>
+          <div class="about__pillar"><span class="about__pillar-emoji">🤝</span><span class="about__pillar-text">Mentorship</span></div>
+          <div class="about__pillar"><span class="about__pillar-emoji">🏘</span><span class="about__pillar-text">Community Outreach</span></div>
+          <div class="about__pillar"><span class="about__pillar-emoji">🏠</span><span class="about__pillar-text">Shelter Support</span></div>
+          <div class="about__pillar"><span class="about__pillar-emoji">💼</span><span class="about__pillar-text">Career Pathways</span></div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+          <button class="btn btn-forest" onclick="openReg()">Join Us Today</button>
+          <a href="#outreach" class="btn btn-outline">See Our Outreach →</a>
+        </div>
+      </div>
+
+      <div class="rr" style="position:relative;padding-bottom:60px;padding-right:32px">
+        <div class="about__img-wrap">
+          <img class="about__img-main" src="maruti11.jpeg" alt="Infinity Sports Center Kitale community">
+          <div class="about__img-shade"></div>
+          <div class="about__img-caption">Our team, Trans-Nzoia 2024</div>
+        </div>
+        <div class="about__metric-badge">
+          <div class="about__metric-num">300+</div>
+          <div class="about__metric-sub">Lives Changed</div>
+        </div>
+        <div class="about__quote">
+          <span class="about__quote-mark">"</span>
+          <div class="about__quote-text">Sport is the most powerful vehicle for change</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ PROGRAMS ════════ -->
+<section class="sec programs" id="programs">
+  <div class="wrap">
+    <div class="programs__head">
+      <div class="rv">
+        <div class="eyebrow">What We Do</div>
+        <h2 class="programs__title" style="margin-top:14px">
+          Our<br><span>Programs</span>
+        </h2>
+      </div>
+      <div class="rv d2">
+        <p style="color:var(--muted);line-height:1.85;max-width:360px;font-size:.95rem;font-weight:300;margin-bottom:20px">
+          Six pillars built around one mission — equipping Kitale's youth to thrive on and off the pitch.
+        </p>
+        <a href="#" class="btn btn-outline btn-sm" style="padding:10px 22px;font-size:10px">All Programs →</a>
+      </div>
+    </div>
+    <div class="programs__grid">
+      <div class="pcard pcard--accent pcard--wide rv">
+        <div class="pcard__num">01</div>
+        <span class="pcard__icon">⚽</span>
+        <div class="pcard__name">Elite Football Training Academy</div>
+        <p class="pcard__body">Professional-grade coaching, tactical analysis, and competitive match programmes for players aged 8–22. We develop raw talent from Trans-Nzoia into polished athletes ready for national stages.</p>
+        <a href="#" class="pcard__link">Explore Program →</a>
+      </div>
+      <div class="pcard rv d1">
+        <div class="pcard__num">02</div>
+        <span class="pcard__icon">🎓</span>
+        <div class="pcard__name">Education Support</div>
+        <p class="pcard__body">Full school sponsorships — tuition, books, uniforms for youth from low-income families across Trans-Nzoia.</p>
+        <a href="#" class="pcard__link">Learn More →</a>
+      </div>
+      <div class="pcard pcard--gold rv d2">
+        <div class="pcard__num">03</div>
+        <span class="pcard__icon">🏠</span>
+        <div class="pcard__name">Shelter & Welfare</div>
+        <p class="pcard__body">Safe housing and basic needs support for youth in the most urgent need. No one is left behind.</p>
+        <a href="#" class="pcard__link">Learn More →</a>
+      </div>
+      <div class="pcard rv d3">
+        <div class="pcard__num">04</div>
+        <span class="pcard__icon">🤝</span>
+        <div class="pcard__name">Mentorship Circles</div>
+        <p class="pcard__body">Weekly sessions building character, discipline, and life skills across 12+ communities in Trans-Nzoia.</p>
+        <a href="#" class="pcard__link">Learn More →</a>
+      </div>
+      <div class="pcard rv d4">
+        <div class="pcard__num">05</div>
+        <span class="pcard__icon">🩺</span>
+        <div class="pcard__name">Health & Wellness</div>
+        <p class="pcard__body">Medical check-ups, nutrition guidance, and mental health support for all registered athletes.</p>
+        <a href="#" class="pcard__link">Learn More →</a>
+      </div>
+      <div class="pcard rv d5">
+        <div class="pcard__num">06</div>
+        <span class="pcard__icon">💼</span>
+        <div class="pcard__name">Career Pathways</div>
+        <p class="pcard__body">Skills training, career planning, and employer connections for youth transitioning beyond the pitch.</p>
+        <a href="#" class="pcard__link">Learn More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ IMPACT ════════ -->
+<div class="impact">
+  <div class="wrap">
+    <div class="impact__grid">
+      <div class="impact__stat rv">
+        <span class="impact__hand">youth empowered</span>
+        <div class="impact__num">300+</div>
+        <div class="impact__label">Young Lives Changed</div>
+      </div>
+      <div class="impact__stat rv d1">
+        <span class="impact__hand">education access</span>
+        <div class="impact__num">50+</div>
+        <div class="impact__label">Scholarships Awarded</div>
+      </div>
+      <div class="impact__stat rv d2">
+        <span class="impact__hand">across the county</span>
+        <div class="impact__num">12+</div>
+        <div class="impact__label">Communities Served</div>
+      </div>
+      <div class="impact__stat rv d3">
+        <span class="impact__hand">since 2018</span>
+        <div class="impact__num">8</div>
+        <div class="impact__label">Years of Impact</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ OUTREACH ════════ -->
+<section class="sec outreach" id="outreach">
+  <div class="wrap">
+    <div class="outreach__head">
+      <div class="rv">
+        <div class="eyebrow">Community Outreach</div>
+        <h2 class="outreach__title" style="margin-top:14px">
+          Reaching<br>
+          <span class="hand">the Last Mile</span>
+        </h2>
+      </div>
+      <p class="rv d2" style="max-width:320px;color:var(--muted);line-height:1.9;font-size:.93rem;font-weight:300">
+        Every quarter we go further — deeper into Trans-Nzoia's underserved communities — because proximity is everything.
+      </p>
+    </div>
+  </div>
+
+  <div class="outreach__items">
+    <div class="orow rv">
+      <div class="orow__img">
+        <img src="https://images.unsplash.com/photo-1617057119499-aea7d3eaef02?w=900&auto=format&fit=crop&q=80" alt="School">
+        <div class="orow__cat">Education</div>
+      </div>
+      <div class="orow__content">
+        <div class="orow__num">✦ Program One</div>
+        <h3 class="orow__title">School Sponsorship<br>Initiative</h3>
+        <p class="orow__body">We identify youth from vulnerable backgrounds across Trans-Nzoia, cover their full tuition, and supply uniforms and learning materials. No child misses school because of money.</p>
+        <button class="btn btn-forest" onclick="openDonate('Education Fund')">Fund a Student</button>
+      </div>
+    </div>
+
+    <div class="orow flip rv">
+      <div class="orow__img">
+        <img src="https://images.unsplash.com/photo-1534740411152-36324737bcfe?w=900&auto=format&fit=crop&q=80" alt="Mentorship">
+        <div class="orow__cat">Mentorship</div>
+      </div>
+      <div class="orow__content">
+        <div class="orow__num">✦ Program Two</div>
+        <h3 class="orow__title">Mentorship<br>Circles</h3>
+        <p class="orow__body">Trained mentors meet weekly with small groups across 12 communities. Together they tackle personal challenges, set goals, and develop the character that transforms trajectories.</p>
+        <button class="btn btn-outline" onclick="openReg()">Become a Mentor →</button>
+      </div>
+    </div>
+
+    <div class="orow rv">
+      <div class="orow__img">
+        <img src="https://images.unsplash.com/photo-1720420419622-5f1a528a8bd1?w=900&auto=format&fit=crop&q=80" alt="Resources">
+        <div class="orow__cat">Support</div>
+      </div>
+      <div class="orow__content">
+        <div class="orow__num">✦ Program Three</div>
+        <h3 class="orow__title">Resource Distribution<br>Drives</h3>
+        <p class="orow__body">Quarterly community drives deliver football kits, food packs, hygiene essentials, and stationery to families in our most underserved partner areas across Trans-Nzoia County.</p>
+        <button class="btn btn-forest" onclick="openDonate('Food & Kits Fund')">Donate Resources</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ NEWS ════════ -->
+<section class="sec news" id="news">
+  <div class="wrap">
+    <div class="news__head">
+      <div class="rv">
+        <div class="eyebrow">News & Match Reports</div>
+        <h2 class="news__title" style="margin-top:14px">
+          Latest<br>Updates
+        </h2>
+      </div>
+      <a href="#" class="btn btn-outline btn-sm rv" style="padding:10px 22px;font-size:10px">All News →</a>
+    </div>
+    <div class="news__grid">
+      <div class="ncard ncard--big rv">
+        <div class="ncard__thumb">
+          <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=900&auto=format&fit=crop&q=80" alt="Match">
+          <span class="ncard__badge badge-win">Win</span>
+        </div>
+        <div class="ncard__body">
+          <div class="ncard__date">12 March 2026</div>
+          <div class="ncard__title" style="font-family:var(--ff-serif);font-size:1.5rem">Infinity Academy vs Tigers FC</div>
+          <div class="ncard__score">
+            <span class="ncard__score-team">Infinity</span>
+            <span class="ncard__score-num">2</span>
+            <span class="ncard__score-dash">—</span>
+            <span class="ncard__score-num">1</span>
+            <span class="ncard__score-team">Tigers FC</span>
+          </div>
+          <p class="ncard__excerpt">A dominant second-half performance. Goals from Mwangi (54') and Ochieng (79') sealed a gritty win at City Stadium — the team's third consecutive victory.</p>
+          <a href="#" class="ncard__link">Full Match Report →</a>
+        </div>
+      </div>
+
+      <div class="ncard rv d1">
+        <div class="ncard__thumb">
+          <img src="https://images.unsplash.com/photo-1550479024-8ee9c2349e0a?w=600&auto=format&fit=crop&q=80" alt="">
+          <span class="ncard__badge badge-win">Win</span>
+        </div>
+        <div class="ncard__body">
+          <div class="ncard__date">5 March 2026</div>
+          <div class="ncard__title">Infinity 3 — 2 Eagles FC</div>
+          <p class="ncard__excerpt">Kamau's 89th-minute winner capped a breathtaking comeback at West Field.</p>
+          <a href="#" class="ncard__link">Read More →</a>
+        </div>
+      </div>
+
+      <div class="ncard rv d2">
+        <div class="ncard__thumb">
+          <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600&auto=format&fit=crop&q=80" alt="">
+          <span class="ncard__badge badge-story">Story</span>
+        </div>
+        <div class="ncard__body">
+          <div class="ncard__date">28 February 2026</div>
+          <div class="ncard__title">Kitale Outreach Drive</div>
+          <p class="ncard__excerpt">Over 200 families received kits, food packs, and stationery in our biggest drive yet.</p>
+          <a href="#" class="ncard__link">Read Story →</a>
+        </div>
+      </div>
+
+      <div class="ncard rv d3">
+        <div class="ncard__body" style="padding:24px 26px">
+          <span class="ncard__badge badge-draw" style="position:static;display:inline-block;margin-bottom:12px">Draw</span>
+          <div class="ncard__date" style="margin-top:0">20 February 2026</div>
+          <div class="ncard__title">Infinity 1 — 1 Rovers</div>
+          <p class="ncard__excerpt">A hard-fought point against title challengers Rovers FC at home.</p>
+          <a href="#" class="ncard__link">Full Report →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ GALLERY ════════ -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="gallery__head">
+      <div class="rv">
+        <div class="eyebrow">Photo Gallery</div>
+        <h2 class="gallery__title" style="margin-top:12px">
+          Life at <span class="hand">Infinity</span>
+        </h2>
+      </div>
+      <a href="#" class="btn btn-outline rv" style="padding:10px 22px;font-size:10px">View All →</a>
+    </div>
+    <div class="gallery__mosaic rv">
+      <div class="gitem">
+        <img src="https://images.unsplash.com/photo-1550479024-8ee9c2349e0a?w=800&auto=format&fit=crop&q=80" alt="Training">
+        <div class="gitem__overlay"><span class="gitem__label">Training</span></div>
+      </div>
+      <div class="gitem">
+        <img src="https://images.unsplash.com/photo-1606925797300-0b35e9d1794e?w=600&auto=format&fit=crop&q=80" alt="Team">
+        <div class="gitem__overlay"><span class="gitem__label">Team</span></div>
+      </div>
+      <div class="gitem">
+        <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600&auto=format&fit=crop&q=80" alt="Match">
+        <div class="gitem__overlay"><span class="gitem__label">Match Day</span></div>
+      </div>
+      <div class="gitem">
+        <img src="https://images.unsplash.com/photo-1529516548873-9ce57c8f155e?w=900&auto=format&fit=crop&q=80" alt="Community">
+        <div class="gitem__overlay"><span class="gitem__label">Community</span></div>
+      </div>
+      <div class="gitem">
+        <img src="https://images.unsplash.com/photo-1617057119499-aea7d3eaef02?w=600&auto=format&fit=crop&q=80" alt="Education">
+        <div class="gitem__overlay"><span class="gitem__label">Education</span></div>
+      </div>
+      <div class="gitem">
+        <img src="https://images.unsplash.com/photo-1534740411152-36324737bcfe?w=600&auto=format&fit=crop&q=80" alt="Mentorship">
+        <div class="gitem__overlay"><span class="gitem__label">Mentorship</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ DONATE ════════ -->
+<section class="sec donate" id="donate">
+  <div class="wrap">
+    <div class="donate__header rv">
+      <span class="donate__eyebrow">✦ Support Our Mission</span>
+      <h2 class="donate__title">Fund a<br>Future</h2>
+      <p class="donate__sub">Every contribution goes directly to youth in Trans-Nzoia. Choose a cause and watch your impact grow.</p>
+    </div>
+    <div class="donate__grid">
+      <div class="fcard rv">
+        <span class="fcard__icon">🚌</span>
+        <div class="fcard__title">Transport Fund</div>
+        <p class="fcard__body">Covers transport to training and matches across Trans-Nzoia. No player should miss a session because of bus fare.</p>
+        <div class="fcard__track"><div class="fcard__fill" style="width:0%" data-w="65%"></div></div>
+        <div class="fcard__meta"><span>KES 32,500 raised</span><strong>65%</strong></div>
+        <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="openDonate('Transport Fund')">Donate to Transport</button>
+      </div>
+      <div class="fcard rv d2">
+        <span class="fcard__icon">📚</span>
+        <div class="fcard__title">Education Fund</div>
+        <p class="fcard__body">School fees, books, and supplies for youth from low-income households in Trans-Nzoia County.</p>
+        <div class="fcard__track"><div class="fcard__fill" style="width:0%" data-w="40%"></div></div>
+        <div class="fcard__meta"><span>KES 20,000 raised</span><strong>40%</strong></div>
+        <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="openDonate('Education Fund')">Donate to Education</button>
+      </div>
+      <div class="fcard rv d4">
+        <span class="fcard__icon">🍽</span>
+        <div class="fcard__title">Food & Kits</div>
+        <p class="fcard__body">Daily meals, football kits, and boots so every athlete can train, compete, and show up every day.</p>
+        <div class="fcard__track"><div class="fcard__fill" style="width:0%" data-w="75%"></div></div>
+        <div class="fcard__meta"><span>KES 37,500 raised</span><strong>75%</strong></div>
+        <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="openDonate('Food & Kits Fund')">Donate to Food & Kits</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ CTA ════════ -->
+<section class="cta">
+  <div class="wrap">
+    <div class="cta__inner rv">
+      <div>
+        <span class="cta__hand">✦ Ready to make a difference?</span>
+        <h2 class="cta__title">
+          Change<br>a Life<br>Today
+        </h2>
+      </div>
+      <div class="cta__right">
+        <p class="cta__sub">Join us as a volunteer, sponsor, or partner — and help us reach more youth across Trans-Nzoia and Kenya.</p>
+        <button class="btn btn-forest" onclick="openReg()">Register as Volunteer</button>
+        <button class="btn btn-gold" onclick="openDonate('General Fund')">Donate Now ♥</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FOOTER ════════ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__logo-wrap">
+          <div class="footer__logo-icon">⚽</div>
+          <span class="footer__logo-text">INFINITY</span>
+        </div>
+        <p class="footer__tagline">Developing champions and empowering young leaders through sport, education, and mentorship in Kitale, Trans-Nzoia since 2018.</p>
+        <div class="footer__location">📍 Kitale, Trans-Nzoia County</div>
+        <div class="footer__socials" style="margin-top:16px">
+          <a href="#" class="footer__soc">f</a>
+          <a href="#" class="footer__soc">ig</a>
+          <a href="#" class="footer__soc">▶</a>
+          <a href="#" class="footer__soc">𝕏</a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#outreach">Outreach</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#donate">Donate</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="#">Football Training</a></li>
+          <li><a href="#">Education Support</a></li>
+          <li><a href="#">Shelter & Welfare</a></li>
+          <li><a href="#">Mentorship</a></li>
+          <li><a href="#">Health & Wellness</a></li>
+          <li><a href="#">Career Pathways</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">📍 Kitale, Trans-Nzoia</a></li>
+          <li><a href="#">📞 +254 700 000 000</a></li>
+          <li><a href="#">✉ hello@infinitysports.ke</a></li>
+          <li><a href="#">Mon–Sat · 8am–6pm</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 Infinity Sports Center. All Rights Reserved.</p>
+      <p>Built by <span>Baba Nile Digital Africa</span></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════ DONATE MODAL ════════ -->
+<div class="modal-bg" id="donateModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeDonate()">✕</button>
+    <div class="modal-head">
+      <h3 id="dFundTitle">Donate</h3>
+      <p>Your support goes directly to empowering youth in Trans-Nzoia.</p>
+    </div>
+    <div class="modal-body">
+      <div class="m-steps">
+        <div class="m-step act" id="ds1">1. Amount</div>
+        <div class="m-step" id="ds2">2. Payment</div>
+        <div class="m-step" id="ds3">3. Done</div>
+      </div>
+      <div id="dStep1">
+        <div class="fg">
+          <label>Currency</label>
+          <select id="dCurr" onchange="updCurr()">
+            <option value="KES">🇰🇪 KES — Kenyan Shilling</option>
+            <option value="USD">🇺🇸 USD — US Dollar</option>
+            <option value="EUR">🇪🇺 EUR — Euro</option>
+            <option value="GBP">🇬🇧 GBP — British Pound</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Select or Enter Amount</label>
+          <div class="presets">
+            <button class="preset" onclick="setAmt(this,500)">500</button>
+            <button class="preset" onclick="setAmt(this,1000)">1,000</button>
+            <button class="preset" onclick="setAmt(this,2500)">2,500</button>
+            <button class="preset" onclick="setAmt(this,5000)">5,000</button>
+          </div>
+          <input type="number" id="dAmt" placeholder="Custom amount" min="1">
+        </div>
+        <div class="row2">
+          <div class="fg"><label>Your Name (optional)</label><input type="text" id="dName" placeholder="Full name"></div>
+          <div class="fg"><label>Email (for receipt)</label><input type="email" id="dEmail" placeholder="you@email.com"></div>
+        </div>
+        <button class="btn btn-forest" style="width:100%;justify-content:center" onclick="dNext()">Continue →</button>
+      </div>
+      <div id="dStep2" style="display:none">
+        <div class="ptabs">
+          <button class="ptab act" onclick="selPay(this,'pMpesa')">📱 M-Pesa</button>
+          <button class="ptab" onclick="selPay(this,'pCard')">💳 Card</button>
+          <button class="ptab" onclick="selPay(this,'pPaypal')">🅿 PayPal</button>
+          <button class="ptab" onclick="selPay(this,'pBank')">🏦 Bank</button>
+        </div>
+        <div class="pform show" id="pMpesa">
+          <div class="fg"><label>M-Pesa Phone Number</label><input type="tel" placeholder="2547XXXXXXXX"></div>
+          <p style="font-size:13px;color:var(--muted)">You'll receive an STK push to confirm payment instantly.</p>
+        </div>
+        <div class="pform" id="pCard">
+          <div class="fg"><label>Card Number</label><input type="text" placeholder="0000 0000 0000 0000" maxlength="19" oninput="fmtCard(this)"></div>
+          <div class="fg"><label>Cardholder Name</label><input type="text" placeholder="Name on card"></div>
+          <div class="row2">
+            <div class="fg"><label>Expiry</label><input type="text" placeholder="MM / YY" maxlength="7"></div>
+            <div class="fg"><label>CVC</label><input type="text" placeholder="•••" maxlength="4"></div>
+          </div>
+        </div>
+        <div class="pform" id="pPaypal">
+          <div class="fg"><label>PayPal Email</label><input type="email" placeholder="paypal@email.com"></div>
+        </div>
+        <div class="pform" id="pBank">
+          <div class="bank-box">
+            <strong>Bank Transfer Details</strong>
+            Bank: Equity Bank Kenya<br>
+            Account: Infinity Sports Center<br>
+            Acc No: 0123456789<br>
+            Branch: Kitale Town<br>
+            Swift: EQBLKENA
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:20px">
+          <button class="btn btn-outline" style="flex:1;justify-content:center" onclick="dBack()">← Back</button>
+          <button class="btn btn-forest" style="flex:2;justify-content:center" onclick="dConfirm()">Complete Donation ✓</button>
+        </div>
+        <div class="secure">Payments processed securely. We never store card data.</div>
+      </div>
+      <div class="success-state" id="dSuccess">
+        <div class="s-icon">🎉</div>
+        <h3>Thank You!</h3>
+        <span class="s-hand">your generosity matters</span>
+        <p>Your donation is confirmed. You're making a real difference in the life of a young person in Trans-Nzoia.</p>
+        <button class="btn btn-forest" style="margin:0 auto;justify-content:center" onclick="closeDonate()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ REGISTER MODAL ════════ -->
+<div class="modal-bg" id="regModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeReg()">✕</button>
+    <div class="modal-head">
+      <h3>Register</h3>
+      <p>Join Infinity — as a player, volunteer, or partner.</p>
+    </div>
+    <div class="modal-body">
+      <div class="rtabs" id="rTabs">
+        <button class="rtab act" onclick="selReg(this,'rPlayer')">⚽ Player</button>
+        <button class="rtab" onclick="selReg(this,'rVolunteer')">🤝 Volunteer</button>
+        <button class="rtab" onclick="selReg(this,'rPartner')">🏢 Partner</button>
+      </div>
+      <div id="rPlayer">
+        <div class="row2">
+          <div class="fg"><label>First Name *</label><input type="text" placeholder="First name"></div>
+          <div class="fg"><label>Last Name *</label><input type="text" placeholder="Last name"></div>
+        </div>
+        <div class="row2">
+          <div class="fg"><label>Date of Birth *</label><input type="date"></div>
+          <div class="fg"><label>Gender *</label><select><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+        </div>
+        <div class="fg"><label>Phone / WhatsApp *</label><input type="tel" placeholder="+254 7XX XXX XXX"></div>
+        <div class="fg"><label>Area / Sub-location *</label><input type="text" placeholder="e.g. Kitale town, Cherangany..."></div>
+        <div class="row2">
+          <div class="fg"><label>Position *</label><select><option value="">Select</option><option>Goalkeeper</option><option>Defender</option><option>Midfielder</option><option>Forward</option></select></div>
+          <div class="fg"><label>Previous Club (optional)</label><input type="text" placeholder="Club or school"></div>
+        </div>
+        <button class="btn btn-forest" style="width:100%;justify-content:center" onclick="submitReg()">Submit Registration ✓</button>
+      </div>
+      <div id="rVolunteer" style="display:none">
+        <div class="row2">
+          <div class="fg"><label>First Name *</label><input type="text" placeholder="First name"></div>
+          <div class="fg"><label>Last Name *</label><input type="text" placeholder="Last name"></div>
+        </div>
+        <div class="row2">
+          <div class="fg"><label>Email *</label><input type="email" placeholder="you@email.com"></div>
+          <div class="fg"><label>Phone *</label><input type="tel" placeholder="+254 7XX XXX XXX"></div>
+        </div>
+        <div class="fg"><label>Area of Expertise *</label><select><option value="">Select area</option><option>Coaching / Football</option><option>Education / Tutoring</option><option>Healthcare</option><option>Media / Communications</option><option>Fundraising</option><option>Community Outreach</option><option>Other</option></select></div>
+        <div class="fg"><label>Availability</label><select><option>Weekends only</option><option>Weekdays</option><option>Both</option><option>Remote / Online</option></select></div>
+        <div class="fg"><label>Why do you want to volunteer?</label><textarea placeholder="Tell us about your motivation..."></textarea></div>
+        <button class="btn btn-forest" style="width:100%;justify-content:center" onclick="submitReg()">Submit Application ✓</button>
+      </div>
+      <div id="rPartner" style="display:none">
+        <div class="fg"><label>Organisation Name *</label><input type="text" placeholder="Company or NGO name"></div>
+        <div class="fg"><label>Contact Person *</label><input type="text" placeholder="Full name"></div>
+        <div class="row2">
+          <div class="fg"><label>Email *</label><input type="email" placeholder="contact@org.com"></div>
+          <div class="fg"><label>Phone *</label><input type="tel" placeholder="+254 7XX XXX XXX"></div>
+        </div>
+        <div class="fg"><label>Partnership Type</label><select><option>Sponsorship</option><option>In-kind Donation</option><option>Media Partnership</option><option>CSR / Corporate</option><option>Other</option></select></div>
+        <div class="fg"><label>Message / Proposal</label><textarea placeholder="Tell us how you'd like to partner with Infinity..."></textarea></div>
+        <button class="btn btn-forest" style="width:100%;justify-content:center" onclick="submitReg()">Send Enquiry ✓</button>
+      </div>
+      <div class="success-state" id="rSuccess">
+        <div class="s-icon">✅</div>
+        <h3>You're In!</h3>
+        <span class="s-hand">welcome to the family</span>
+        <p>Thank you for joining Infinity. Our team will be in touch within 48 hours.</p>
+        <button class="btn btn-forest" style="margin:0 auto;justify-content:center" onclick="closeReg()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Cursor */
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing')
+let mx=0,my=0,rx=0,ry=0
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'})
+;(function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)})()
+document.querySelectorAll('a,button,.gitem,.ncard,.pcard,.fcard,.orow').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';ring.style.width='56px';ring.style.height='56px';ring.style.borderColor='rgba(200,146,42,.5)'})
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';ring.style.width='36px';ring.style.height='36px';ring.style.borderColor='rgba(26,58,42,.35)'})
+})
+
+/* Nav */
+window.addEventListener('scroll',()=>document.getElementById('mainNav').classList.toggle('scrolled',scrollY>60))
+
+/* Mobile nav */
+function toggleMob(){
+  const h=document.getElementById('hburger'),m=document.getElementById('mobileNav')
+  h.classList.toggle('open');m.classList.toggle('open')
+  document.body.style.overflow=m.classList.contains('open')?'hidden':''
+}
+
+/* Marquee */
+const items=['Elite Football Training','Education Scholarships','Mentorship Programs','Community Outreach','Career Pathways','Health & Wellness','Shelter Support','Kitale · Trans-Nzoia']
+const track=document.getElementById('mtrack')
+const built=[...items,...items].map(t=>`<span class="marquee__item">${t}<span class="marquee__dot"></span></span>`).join('')
+track.innerHTML=built+built
+
+/* Reveal */
+const ro=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')})},{threshold:.1})
+document.querySelectorAll('.rv,.rl,.rr').forEach(el=>ro.observe(el))
+
+/* Progress bars */
+const po=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.fcard__fill').forEach(b=>{b.style.width='0%';setTimeout(()=>b.style.width=b.getAttribute('data-w'),150)})}})
+},{threshold:.3})
+document.querySelectorAll('.fcard').forEach(c=>po.observe(c))
+
+/* Donate modal */
+let dStep=1
+function openDonate(f){
+  document.getElementById('dFundTitle').textContent=f||'Donate'
+  document.getElementById('donateModal').classList.add('show')
+  document.body.style.overflow='hidden'
+  dStep=1;showDS(1);document.getElementById('dSuccess').classList.remove('show')
+}
+function closeDonate(){document.getElementById('donateModal').classList.remove('show');document.body.style.overflow=''}
+function showDS(n){
+  document.getElementById('dStep1').style.display=n===1?'block':'none'
+  document.getElementById('dStep2').style.display=n===2?'block':'none'
+  ;['ds1','ds2','ds3'].forEach((id,i)=>{const el=document.getElementById(id);el.classList.toggle('act',i+1===n);el.classList.toggle('done',i+1<n)})
+}
+function dNext(){const a=document.getElementById('dAmt').value;if(!a||+a<1){document.getElementById('dAmt').focus();return}dStep=2;showDS(2)}
+function dBack(){dStep=1;showDS(1)}
+function dConfirm(){document.getElementById('dStep2').style.display='none';document.getElementById('dSuccess').classList.add('show');['ds1','ds2','ds3'].forEach(id=>{const el=document.getElementById(id);el.classList.remove('act');el.classList.add('done')})}
+function setAmt(btn,v){document.getElementById('dAmt').value=v;document.querySelectorAll('.preset').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel')}
+function selPay(btn,id){document.querySelectorAll('.ptab').forEach(b=>b.classList.remove('act'));document.querySelectorAll('.pform').forEach(f=>f.classList.remove('show'));btn.classList.add('act');document.getElementById(id).classList.add('show')}
+function updCurr(){document.getElementById('dAmt').placeholder='Amount in '+document.getElementById('dCurr').value}
+function fmtCard(i){i.value=i.value.replace(/\s/g,'').replace(/(.{4})/g,'$1 ').trim()}
+
+/* Register modal */
+function openReg(){document.getElementById('regModal').classList.add('show');document.body.style.overflow='hidden';resetReg()}
+function closeReg(){document.getElementById('regModal').classList.remove('show');document.body.style.overflow=''}
+function resetReg(){document.getElementById('rSuccess').classList.remove('show');document.getElementById('rTabs').style.display='flex';selReg(document.querySelector('.rtab'),'rPlayer');document.querySelector('.rtab').classList.add('act')}
+function selReg(btn,id){document.querySelectorAll('.rtab').forEach(b=>b.classList.remove('act'));['rPlayer','rVolunteer','rPartner'].forEach(i=>{const el=document.getElementById(i);if(el)el.style.display=i===id?'block':'none'});btn.classList.add('act');document.getElementById('rSuccess').classList.remove('show')}
+function submitReg(){['rPlayer','rVolunteer','rPartner'].forEach(i=>{const el=document.getElementById(i);if(el)el.style.display='none'});document.getElementById('rTabs').style.display='none';document.getElementById('rSuccess').classList.add('show')}
+
+/* Overlay close & ESC */
+document.querySelectorAll('.modal-bg').forEach(bg=>{bg.addEventListener('click',e=>{if(e.target===bg){bg.classList.remove('show');document.body.style.overflow=''}})})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.modal-bg').forEach(b=>b.classList.remove('show'));document.getElementById('mobileNav').classList.remove('open');document.getElementById('hburger').classList.remove('open');document.body.style.overflow=''}})
+</script>
+</body>
+</html>
